@@ -3,91 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AUTODIDACT case study · Atharv Yadav</title>
-<meta name="description" content="AUTODIDACT: a self-improving robot learning loop for a two-arm Franka FR3 Duo in MuJoCo, built at the Siemens Healthineers Robotics & AI Hackathon 2026.">
-<meta name="theme-color" content="#0a1020">
-<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>AUTODIDACT case study, Atharv Yadav</title>
+<meta name="description" content="AUTODIDACT: a self-improving robot learning loop for a two-arm Franka FR3 Duo in MuJoCo, built at the Siemens Healthineers Robotics &amp; AI Hackathon 2026.">
+<link rel="canonical" href="https://atharv2k4.github.io/projects/autodidact.html">
+<meta name="theme-color" content="#221d4d">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AUTODIDACT: a robot learning loop that teaches itself">
+<meta property="og:description" content="How the loop works, what it achieved on 72 fixed test scenarios, and what did not work.">
+<meta property="og:image" content="https://atharv2k4.github.io/assets/img/og.png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/portfolio-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/light.js"></script>
 </head>
-<body>
+<body class="case">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <div class="wrap top-row">
-    <a class="brand" href="../index.html" aria-label="Atharv Yadav, home">
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 9V3h6M19 3h6v6M25 19v6h-6M9 25H3v-6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="14" r="3" fill="currentColor"/></svg>
-      <span>Atharv Yadav</span>
-    </a>
-    <a class="btn btn-solid btn-cv" style="margin-left:auto" href="../assets/Atharv_Yadav_CV.pdf" download>CV<span class="cv-long"> (PDF)</span></a>
+  <div class="wide">
+    <a class="brand" href="../index.html">Atharv Yadav</a>
+    <nav class="nav keep" aria-label="Site"><a href="../index.html#work">All work</a></nav>
+    <button class="lampkey needs-js" type="button" data-lamp aria-label="Switch the light on or off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6.5 6.5 0 0 1 3.5 12v2.5h-7V15A6.5 6.5 0 0 1 12 3zM9.5 21h5"/></svg>
+    </button>
+    <a class="btn solid" href="../assets/Atharv_Yadav_CV.pdf" download>CV<span class="long">&nbsp;(PDF)</span></a>
   </div>
 </header>
 
-<main id="main" class="case">
-  <div class="wrap">
-    <a class="back mono" href="../index.html#projects">← All projects</a>
-    <p class="mono kind" style="color:var(--cool)">Case study · Robot learning</p>
-    <h1>AUTODIDACT: a robot learning loop that teaches itself</h1>
-    <p class="intro">Most teams fine-tune a model and report one success rate. We built the system around the model: it checks the data, trains, tests, finds out what is missing, asks for exactly that data, retrains, and only keeps the new model if the statistics show it is better.</p>
+<main id="main">
+<div class="stage-lite">
+  <div class="wide">
+    <h1 class="big">AUTODIDACT</h1>
+    <p class="lead">Most teams fine-tune a model and report one success rate. We built the system around the model: it checks the data, trains, tests, finds out what is missing, asks for exactly that data, retrains, and only keeps the new model if the statistics show it is better.</p>
+  </div>
+</div>
+<div class="on-table" style="border-bottom:0;height:16px"></div>
 
+<div class="sec">
+  <div class="wide">
     <dl class="facts">
-      <div><dt class="mono">Event</dt><dd>Siemens Healthineers Robotics &amp; AI Hackathon 2026, Erlangen</dd></div>
-      <div><dt class="mono">Challenge</dt><dd>Teach the Robot: build the autonomous learning loop</dd></div>
-      <div><dt class="mono">Robot</dt><dd>Franka FR3 Duo, two 7-joint arms with Robotiq grippers, simulated in MuJoCo</dd></div>
-      <div><dt class="mono">Time</dt><dd>Two working days, 22–23 October 2026, as a team</dd></div>
+      <div><dt>Event</dt><dd>Siemens Healthineers Robotics &amp; AI Hackathon 2026, Erlangen</dd></div>
+      <div><dt>Challenge</dt><dd>Teach the Robot: build the autonomous learning loop</dd></div>
+      <div><dt>Robot</dt><dd>Franka FR3 Duo, two 7-joint arms with Robotiq grippers, simulated in MuJoCo</dd></div>
+      <div><dt>Time</dt><dd>Two working days as a team, 22 and 23 October 2026</dd></div>
     </dl>
 
-    <figure>
+    <figure style="margin-top:clamp(28px,4vw,56px)">
       <img src="../assets/img/autodidact-ui.webp" width="1200" height="800" alt="The AUTODIDACT learning station showing the simulated two-arm robot stacking cubes, the head-camera image the policy sees, the skill progress and the joint angles.">
-      <figcaption class="mono">The learning station: the simulated robot cell, the camera image the policy sees, and live joint angles.</figcaption>
+      <figcaption>The learning station: the simulated robot cell, the camera image the policy sees, and live joint angles.</figcaption>
     </figure>
 
-    <h2>The problem</h2>
-    <p>The organisers want robots that learn new tasks from demonstrations instead of being programmed, motivated by the shortage of nurses in cardiac catheter labs. They did not ask for a robot that does one task. They asked for the loop that creates, evaluates and deploys new robot skills. Our test task was stacking cubes with two arms.</p>
+    <section class="cols">
+      <h2 class="big" style="font-size:clamp(2.6rem,5vw,4.5rem)">The problem</h2>
+      <p class="lead">The organisers want robots that learn new tasks from demonstrations instead of being programmed, motivated by the shortage of nurses in cardiac catheter labs. They did not ask for a robot that does one task. They asked for the loop that creates, evaluates and deploys new robot skills. Our test task was stacking cubes with two arms.</p>
+    </section>
 
-    <h2>How the loop works</h2>
-    <ol>
-      <li><strong>Check the data.</strong> A validator reads every demonstration episode and gives each problem a reason code.</li>
-      <li><strong>Train.</strong> ACT is the small, fast model that drives the loop. SmolVLA, a vision-language-action model, is fine-tuned on the organisers' real-robot data.</li>
-      <li><strong>Test.</strong> Every model runs on the same frozen set of 72 scenarios in a simulated copy of the robot cell.</li>
-      <li><strong>Find the gaps.</strong> A table area gets a data request if the policy is weak there and has few demonstrations there.</li>
-      <li><strong>Collect and retrain.</strong> A scripted expert records exactly the requested demonstrations and the model is retrained.</li>
-      <li><strong>Gate.</strong> The new model replaces the old one only if the lower end of the 95% confidence interval of the improvement is above zero.</li>
-    </ol>
+    <section class="cols">
+      <h2 class="big" style="font-size:clamp(2.6rem,5vw,4.5rem)">How the loop works</h2>
+      <div>
+        <ol class="num">
+          <li><span><b>Check the data</b>A validator reads every demonstration episode and gives each problem a reason code.</span></li>
+          <li><span><b>Train</b>ACT is the small, fast model that drives the loop. SmolVLA, a vision-language-action model, is fine-tuned on the organisers' real-robot data.</span></li>
+          <li><span><b>Test</b>Every model runs on the same frozen set of 72 scenarios in a simulated copy of the robot cell.</span></li>
+          <li><span><b>Find the gaps</b>A table area gets a data request if the policy is weak there and has few demonstrations there.</span></li>
+          <li><span><b>Collect and retrain</b>A scripted expert records exactly the requested demonstrations and the model is retrained.</span></li>
+          <li><span><b>Gate</b>The new model replaces the old one only if the lower end of the 95% confidence interval of the improvement is above zero.</span></li>
+        </ol>
+        <p style="margin-top:14px"><a class="go" href="../index.html#loop">Run a miniature version of this loop on the home page</a></p>
+      </div>
+    </section>
 
-    <h2>Results</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>What we measured</th><th>Result</th></tr></thead>
+    <section class="cols">
+      <h2 class="big" style="font-size:clamp(2.6rem,5vw,4.5rem)">Results</h2>
+      <table class="results">
         <tbody>
-          <tr><td>Scenarios solved on the frozen 72-scenario test, before and after one loop cycle (average of two seeds)</td><td>7 → 21.5</td></tr>
-          <tr><td>Improvement in success rate accepted by the gate, with 95% confidence interval</td><td>+0.20 (+0.10 to +0.30)</td></tr>
-          <tr><td>The same cycle run fully automatically: 239 demonstrations requested, no human input</td><td>+0.20 (+0.12 to +0.29)</td></tr>
-          <tr><td>Runs in which the arm touched a simulated hand moving into its path, without and with our safety filter (of 40)</td><td>24 → 0</td></tr>
-          <tr><td>SmolVLA on 45 held-out real episodes: average error against the expert's actions</td><td>0.0086 rad</td></tr>
+          <tr><td>Scenarios solved on the frozen 72-scenario test, before and after one loop cycle, average of two seeds</td><td class="big">7 to 21.5</td></tr>
+          <tr><td>Improvement in success rate accepted by the gate</td><td class="big">+0.20<small>95% CI +0.10 to +0.30</small></td></tr>
+          <tr><td>The same cycle run fully automatically: 239 demonstrations requested, no human input</td><td class="big">+0.20<small>95% CI +0.12 to +0.29</small></td></tr>
+          <tr><td>Runs, out of 40, in which the arm touched a simulated hand moving into its path, without and with our safety filter</td><td class="big">24 to 0</td></tr>
+          <tr><td>SmolVLA on 45 held-out real episodes: average error against the expert's actions</td><td class="big">0.0086<small>radians</small></td></tr>
         </tbody>
       </table>
-    </div>
+    </section>
 
-    <h2>What did not work</h2>
-    <ul>
-      <li>In the first cycle the retrained model was worse. The gate rejected it, and the cause turned out to be under-training.</li>
-      <li>SmolVLA is accurate offline on real episodes, but in closed loop in our simulator it does not yet grasp (0 of 72).</li>
-      <li>The automatic success judge rarely calls a failure a success, but it misses many real successes, so unclear cases go to a person.</li>
-      <li>The safety result holds for the one scenario we measured. We do not claim the robot is safe in general.</li>
-    </ul>
+    <section class="cols">
+      <h2 class="big" style="font-size:clamp(2.6rem,5vw,4.5rem)">What did not work</h2>
+      <ul class="plain">
+        <li>In the first cycle the retrained model was worse. The gate rejected it, and the cause turned out to be under-training.</li>
+        <li>SmolVLA is accurate offline on real episodes, but in closed loop in our simulator it does not yet grasp (0 of 72).</li>
+        <li>The automatic success judge rarely calls a failure a success, but it misses many real successes, so unclear cases go to a person.</li>
+        <li>The safety result holds for the one scenario we measured. We do not claim the robot is safe in general.</li>
+      </ul>
+    </section>
 
-    <h2>My part</h2>
-    <p>This was a team project. I contributed across the data checks, the simulation twin, policy training and evaluation.</p>
-
-    <ul class="chips mono" style="list-style:none;padding:0;margin-top:20px"><li>Python</li><li>MuJoCo</li><li>ACT</li><li>SmolVLA</li><li>Imitation learning</li><li>Statistical evaluation</li></ul>
-
-    <p style="margin-top:36px"><a class="btn" href="../index.html#projects">← Back to all projects</a></p>
+    <section class="cols">
+      <h2 class="big" style="font-size:clamp(2.6rem,5vw,4.5rem)">My part</h2>
+      <p class="lead">This was a team project. I contributed across the data checks, the simulation twin, policy training and evaluation.</p>
+    </section>
   </div>
+</div>
 </main>
 
-<footer class="foot">
-  <div class="wrap mono"><span>Atharv Yadav · Erlangen</span><a href="../index.html#contact">Contact</a></div>
+<footer class="end" id="contact" style="padding-top:clamp(36px,5vw,64px)">
+  <div class="wide">
+    <div class="cta" style="margin-top:0">
+      <a class="btn solid" href="../index.html#work">Back to all work</a>
+      <a href="mailto:atharvyadav04@gmail.com">atharvyadav04@gmail.com</a>
+    </div>
+    <div class="foot"><span>Atharv Yadav, Erlangen</span></div>
+  </div>
 </footer>
+<script src="../assets/js/main.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild arm.src.js --bundle --minify --format=iife --outfile=../assets/js/arm.js && esbuild loop.src.js --bundle --minify --format=iife --outfile=../assets/js/loop.js && esbuild loop-worker.src.js --bundle --minify --format=iife --outfile=../assets/js/loop-worker.js && esbuild spot.src.js --bundle --minify --format=iife --outfile=../assets/js/spot.js",
+    "train": "node policy/train-pick.mjs"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

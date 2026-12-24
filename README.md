@@ -1,75 +1,57 @@
-# Atharv Yadav — portfolio
+# Atharv Yadav, portfolio
 
-Static site: plain HTML, CSS and JavaScript. No build step, no dependencies, no backend.
+Live at https://atharv2k4.github.io
+
+A static site: plain HTML, CSS and JavaScript, no framework and no backend. Three small neural networks run in the visitor's browser: one drives the 3D robot arm, one is trained live in "Run the loop yourself", one looks for spots in test images in the MedFusion AI section.
 
 ## Files
 
 ```
-index.html                    all content (readable without JavaScript)
-favicon.svg
-404.html                      shown for wrong addresses
-projects/autodidact.html      case-study page for the AUTODIDACT project
-.nojekyll                     tells GitHub Pages to serve files as-is
+index.html                    home page (all text is in here and readable without JavaScript)
+projects/autodidact.html      case study
+404.html  robots.txt  sitemap.xml  favicon.svg
 assets/
-  Atharv_Yadav_CV.pdf         the file behind every "Download CV" button
-  css/style.css               all styling; colours are variables at the top
-  js/main.js                  menu, scroll reveals, nav highlight, lazy-loads arm.js
-  js/arm.js                   the 3D hero (robot arm), bundled with three.js; optional
-  fonts/                      Archivo + JetBrains Mono (SIL Open Font License)
-  img/hero-arm.avif/.webp     static hero image (plus -640 versions for phones)
-  img/og.png                  preview image for LinkedIn / WhatsApp links
-src/arm.src.js                readable source of the 3D hero (not loaded by the site)
-publish.bat                   one-click commit and push (Windows)
+  Atharv_Yadav_CV.pdf         the file behind every CV button
+  css/style.css               all styling; night and day colours are at the top
+  js/light.js                 sets night or day before the page is drawn
+  js/main.js                  menu, light switch, failed-prints grid, "Ask this page", loads the arm
+  js/arm.js                   3D arm (built from src, includes three.js)
+  js/loop.js, loop-worker.js  the learning loop (built from src)
+  js/spot.js                  the scan game (built from src)
+  fonts/                      one variable font, licence included
+  img/                        still images of the arm for both themes, screenshot, link preview
+  img/cell/                   the two-arm robot from 33 angles, large and small (s) versions
+src/                          readable source of the demos, see src/README.md
 ```
 
-## Publish (Windows)
+## Change things
 
-1. On github.com, create a new **public**, **empty** repository named `Atharv2k4.github.io`
-   (no README, no .gitignore, no licence).
-2. Double-click `publish.bat` in this folder. It commits everything and pushes to that repository.
-   The first time, Git may open a browser window asking you to sign in to GitHub.
-3. On GitHub: Settings → Pages → "Deploy from a branch" → `main` → `/ (root)`.
+**Text.** Edit `index.html`. "Ask this page" searches every element marked `data-passage`, so new text with that attribute becomes searchable by itself.
 
-After any later change, double-click `publish.bat` again.
+**CV.** Overwrite `assets/Atharv_Yadav_CV.pdf`, same name.
 
-## Still open
+**Paper link.** When the DOI is known, add a link next to "Code on GitHub" in the `#paper` section.
 
-- Publication: add the DOI or Springer link when you have it (there is a comment in
-  `index.html` showing where).
+**Colours.** Edit the variables at the top of `assets/css/style.css`. The arm's table colours are `NIGHT` and `DAY` in `src/arm.src.js`.
 
-## Updating things later
-
-**Add a project.** In `index.html`, find `PROJECTS`. Copy one whole
-`<article class="card reveal"> … </article>` block, paste it inside `<div class="cards">`,
-and edit the label, title, text, chips and link. The drawing inside
-`<div class="card-art">` is optional: delete that div for a text-only card, or use a photo:
-
-```html
-<div class="card-art"><img src="assets/img/my-project.webp" width="640" height="360" loading="lazy" alt="Short description"></div>
-```
-
-Export photos as WebP, about 1280 px wide, and keep `width`, `height` and `loading="lazy"`.
-
-**Make a different project the big one.** Move the class `card-lead` to that card.
-
-**Replace the CV.** Overwrite `assets/Atharv_Yadav_CV.pdf` with the new file, same name.
-
-**Change colours.** Edit the variables in `:root` at the top of `assets/css/style.css`
-(`--amber` is the accent).
-
-**Change the 3D hero.** Edit `src/arm.src.js`, then rebuild the bundle (needs Node.js):
+**Demos.** Edit the files in `src/`, then:
 
 ```
-npm i three esbuild
-npx esbuild src/arm.src.js --bundle --minify --format=iife --outfile=assets/js/arm.js
+cd src
+npm install
+npm run build
 ```
 
-**Remove the 3D hero.** Delete `assets/js/arm.js`. The static image stays.
+## Slow devices
 
-## How the hero behaves
+The page first shows a still image. The arm (about 160 KB compressed) loads after everything else, and not at all with reduced motion, data saver, 2 GB of memory, 2 processor cores or no WebGL. While running it pauses off screen, and if it cannot keep up it lowers the resolution, then drops shadows, then goes back to the still image. The learning loop trains in a background thread.
 
-The page first shows a static image. `arm.js` (about 130 KB compressed) loads only after
-the page has finished loading, and not at all when the visitor has reduced motion or data
-saver on, or the device reports 2 or fewer CPU cores or 2 GB or less memory, or has no
-WebGL. While running it is capped at 30 fps, pauses when scrolled out of view or when the
-tab is hidden, and switches back to the static image if the device can't keep up.
+## Security
+
+There is no server, no login, no tracking and no third-party code or font: everything is served from this repository. Each page carries a Content Security Policy (the first lines of `<head>`) that only allows scripts from this site. An inline `<script>` or a script from another address will therefore not run; put code in a file under `assets/js/` instead.
+
+Everything in this repository is public, including old commits. Do not add documents, phone numbers or keys.
+
+## Going back to the previous design
+
+The site as it was before the redesign is kept in the branch `original-site`. To show it again: GitHub, Settings, Pages, choose the branch `original-site`, Save. Choose `main` to return to this version.
